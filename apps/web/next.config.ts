@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   typescript: { ignoreBuildErrors: true },
   transpilePackages: ["@aura/ui", "@aura/db", "@aura/validators"],
   images: {
+    // Serve remote images as-is instead of through /_next/image: the production
+    // server cannot reach images.unsplash.com, so server-side optimisation failed
+    // (500) for every Unsplash image. Browsers load them directly instead.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
